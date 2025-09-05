@@ -1,5 +1,14 @@
 'use client';
 
+/**
+ * Login page component for user authentication.
+ * 
+ * What: Provides a form for users to sign in to the application.
+ * Why: Enables user authentication and access to protected resources.
+ * Side Effects: 
+ *   - Redirects to home page on successful login
+ *   - Displays error messages on failed login
+ */
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
@@ -13,6 +22,18 @@ export default function Login() {
   const { signIn } = useAuth();
   const router = useRouter();
 
+  /**
+   * Handles form submission for login.
+   * 
+   * What: Processes the login form submission.
+   * Why: Authenticates the user and handles success/failure states.
+   * Side Effects: 
+   *   - Sets loading state during authentication
+   *   - Redirects to home on success
+   *   - Displays error message on failure
+   * 
+   * @param {React.FormEvent} e - The form event
+   */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);

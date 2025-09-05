@@ -1,3 +1,13 @@
+/**
+ * Authentication middleware for Next.js routes.
+ * 
+ * What: Handles route protection and redirects based on authentication state.
+ * Why: Provides server-side protection for routes before rendering components.
+ * Side Effects: 
+ *   - Redirects authenticated users away from auth pages
+ *   - Redirects unauthenticated users away from protected pages
+ * Performance: Runs on the edge before page rendering
+ */
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
@@ -15,6 +25,17 @@ const authRoutes = [
   '/register',
 ];
 
+/**
+ * Middleware function that runs before page rendering.
+ * 
+ * What: Checks authentication state and redirects users accordingly.
+ * Why: Prevents unauthorized access to protected routes and improves UX.
+ * Inputs: NextRequest object containing request information
+ * Returns: NextResponse with redirect or continuation
+ * 
+ * @param {NextRequest} request - The incoming request
+ * @returns {Promise<NextResponse>} Response with redirect or continuation
+ */
 export async function middleware(request: NextRequest) {
   const cookieStore = cookies();
   const supabase = createClient(cookieStore);
